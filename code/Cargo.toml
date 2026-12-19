@@ -1,0 +1,26 @@
+[package]
+name = "boolean-algebra-homework"
+version = "0.1.0"
+edition = "2021"
+default-run = "homework"
+
+[dependencies]
+
+[[bin]]
+name = "homework"
+path = "src/main.rs"
+
+[[bin]]
+name = "sat_solver"
+path = "src/bin/sat_solver.rs"
+
+[[bin]]
+name = "resolution_checker"
+path = "src/bin/resolution_checker.rs"
+
+[[bin]]
+name = "resolver"
+path = "src/bin/resolver.rs"
+
+[profile.release]
+overflow-checks = true
