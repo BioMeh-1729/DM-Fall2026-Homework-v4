@@ -1,0 +1,66 @@
+# --- Cargo / rustc build artifacts ---------------------------------------
+# Covers `cargo run` / `cargo test` / `cargo build` / `cargo doc` with any
+# flags (--release, --bin ..., --locked, --offline, ...): the debug,
+# release and test profiles all live under target/ by default.
+# (Patterns without a slash match at any depth below the repo root.)
+# Note: Cargo.lock is tracked on purpose (binary crate) and is NOT ignored.
+target/
+
+# Common alternative --target-dir names, in case a custom target
+# directory is passed to cargo run.
+build/
+out/
+dist/
+
+# Extensionless binaries produced by the [[bin]] targets when a custom
+# --target-dir is used (the src/bin/*.rs sources are not affected).
+homework
+sat_solver
+resolver
+resolution_checker
+
+# Intermediate compiler artifacts (also appear outside target/ with a
+# custom --target-dir or a manual rustc invocation).
+*.rlib
+*.rmeta
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.pdb
+*.exp
+*.lib
+*.d
+*.dSYM/
+**/*.rs.bk
+
+# Coverage / profiling artifacts from instrumented runs.
+*.profraw
+*.profdata
+*.gcda
+*.gcno
+*.gcov
+coverage/
+lcov.info
+tarpaulin-report.html
+
+# --- Program output --------------------------------------------------------
+# The `homework` binary writes DIMACS files and resolution proofs into
+# output/ by default, or into any directory passed as its argument
+# (`cargo run -- <dir>`). The directory itself is ignored, and the
+# generated filenames are ignored wherever they land, so a custom
+# output directory never shows up in git status either.
+# The tracked fixture code/examples/resolution_task6.txt is un-ignored.
+output/
+*.dimacs
+resolution_pigeonhole.txt
+resolution_task6.txt
+!code/examples/resolution_task6.txt
+
+# --- Typst -----------------------------------------------------------------
+# Compiled PDF of solution.typ (not a cargo artifact; included so building
+# the write-up does not dirty the tree either). The task statement PDF is
+# deliberately not matched by any pattern here.
+solution.pdf

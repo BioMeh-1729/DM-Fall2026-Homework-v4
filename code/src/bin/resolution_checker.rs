@@ -27,7 +27,20 @@ fn main() {
             exit(2);
         }
     };
-    let names = ["A", "B", "C"];
+    // Clause rendering: A,B,C for the task-6.1 variables; generic x1..xn
+    // names when the proof uses more variables (e.g. the pigeonhole proof
+    // of task 6.3), instead of "?" placeholders.
+    let max_var = steps
+        .iter()
+        .flat_map(|s| s.clause.iter().map(|l| l.unsigned_abs() as usize))
+        .max()
+        .unwrap_or(0);
+    let owned_names: Vec<String> = if max_var <= 3 {
+        ["A", "B", "C"].iter().map(|s| s.to_string()).collect()
+    } else {
+        (1..=max_var).map(|i| format!("x{i}")).collect()
+    };
+    let names: Vec<&str> = owned_names.iter().map(|s| s.as_str()).collect();
     let verdicts = resolution::check_proof(&steps);
     for (step, verdict) in steps.iter().zip(verdicts.iter()) {
         println!(
